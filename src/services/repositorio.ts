@@ -1,0 +1,55 @@
+import type { RepositorioRinde } from '../types/repositorio'
+import { supabase } from './supabaseClient'
+import { crearRepositorioMock } from './repositorioMock'
+import { crearRepositorioSupabase } from './repositorioSupabase'
+
+/**
+ * Factory: elige mock o Supabase según VITE_USE_MOCK (por defecto mock si no hay claves).
+ * Con Supabase, cualquier fallo de red cae automáticamente al mock para que la demo no se congele.
+ */
+
+const forzarMock = import.meta.env.VITE_USE_MOCK === 'true'
+
+/** Solo los fallos de red activan el respaldo; un rechazo de RLS o validación se propaga. */
+export function esErrorDeRed(error: unknown): boolean {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true
+  if (error instanceof TypeError) return true
+  const mensaje = error instanceof Error ? error.message : String((error as { message?: unknown })?.message ?? '')
+  return /failed to fetch|network|fetch failed|load failed/i.test(mensaje)
+}
+
+/** Envuelve cada método: si el real falla por red, ejecuta el mismo método en el respaldo. */
+export function conRespaldo(
+  real: RepositorioRinde,
+  respaldo: RepositorioRinde,
+  alFallar?: (error: unknown) => void,
+): RepositorioRinde {
+  const envuelto = { nombre: real.nombre } as RepositorioRinde
+  for (const clave of Object.keys(real) as (keyof RepositorioRinde)[]) {
+    if (clave === 'nombre') continue
+    const metodo = real[clave] as (...args: unknown[]) => Promise<unknown>
+    const metodoRespaldo = respaldo[clave] as (...args: unknown[]) => Promise<unknown>
+    ;(envuelto as unknown as Record<string, unknown>)[clave] = async (...args: unknown[]) => {
+      try {
+        return await metodo(...args)
+      } catch (error) {
+        if (!esErrorDeRed(error)) throw error
+        alFallar?.(error)
+        return metodoRespaldo(...args)
+      }
+    }
+  }
+  return envuelto
+}
+
+let instancia: RepositorioRinde | null = null
+
+export function obtenerRepositorio(): RepositorioRinde {
+  if (instancia) return instancia
+  const mock = crearRepositorioMock()
+  instancia =
+    forzarMock || !supabase
+      ? mock
+      : conRespaldo(crearRepositorioSupabase(supabase), mock, (e) => console.warn('[Rinde] usando respaldo offline', e))
+  return instancia
+}

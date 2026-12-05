@@ -1,0 +1,20 @@
+# Reparto de carpetas: la tabla oficial está en CLAUDE.md. Este archivo la refleja.
+# PENDIENTE: reemplazar @wither63z por el usuario de GitHub de María en sus rutas.
+
+*                         @wither63z
+
+# William — arquitectura, IA, cálculo, offline, APK
+/src/schemas/             @wither63z
+/src/lib/                 @wither63z
+/src/services/            @wither63z
+/src/types/               @wither63z
+/src/data/                @wither63z
+/supabase/                @wither63z
+/capacitor.config.ts      @wither63z
+
+# María — UI, formularios, radar, landing
+/src/components/          @wither63z
+/src/pages/               @wither63z
+/src/index.css            @wither63z
+/landing/                 @wither63z
+/brand/                   @wither63z

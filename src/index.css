@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rinde-win: #15803d;
+  --color-rinde-warn: #b91c1c;
+  --color-rinde-ink: #0f172a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-rinde-ink antialiased;
+}

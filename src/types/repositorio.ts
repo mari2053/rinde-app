@@ -1,0 +1,59 @@
+import type { PriceAlertInput, ProductInput, Unit } from '../schemas/rinde.schemas'
+import type { Winner } from '../lib/calculateRealCost'
+
+/**
+ * Contrato de datos de Rinde (contract-first). Los adapters mock y Supabase lo implementan;
+ * la UI solo depende de esta interfaz. Las operaciones aún no construidas existen como stubs
+ * para no romper el contrato cuando lleguen.
+ */
+
+export type ScanSource = 'manual' | 'ia' | 'offline'
+export type AlertStatus = 'pendiente' | 'verificado'
+
+export interface NewScan {
+  product_a: ProductInput
+  product_b: ProductInput
+  unit: Unit
+  winner: Winner
+  savings_percent: number
+  source: ScanSource
+  photo_paths?: string[]
+}
+
+export interface Scan extends NewScan {
+  id: string
+  created_at: string
+}
+
+export interface PriceAlert extends PriceAlertInput {
+  id: string
+  status: AlertStatus
+  created_at: string
+  verified_at: string | null
+}
+
+export interface AlertFilters {
+  status?: AlertStatus
+  category?: PriceAlertInput['category']
+  /** Texto libre; se compara sin tildes. */
+  query?: string
+}
+
+export interface RepositorioRinde {
+  readonly nombre: 'mock' | 'supabase'
+  guardarEscaneo(scan: NewScan): Promise<Scan>
+  listarEscaneos(): Promise<Scan[]>
+  reportarAlerta(alerta: PriceAlertInput): Promise<PriceAlert>
+  listarAlertas(filtros?: AlertFilters): Promise<PriceAlert[]>
+  /** Solo inspectores (RLS lo impone en Supabase). */
+  verificarAlerta(id: string): Promise<PriceAlert>
+  /** Reservado: subir foto de etiqueta (≤800 px JPEG) y devolver su ruta en Storage. */
+  subirFotoEtiqueta(foto: Blob): Promise<string>
+}
+
+export class NoImplementadoError extends Error {
+  constructor(operacion: string) {
+    super(`Operación no implementada todavía: ${operacion}`)
+    this.name = 'NoImplementadoError'
+  }
+}
