@@ -1,0 +1,46 @@
+import { expect, test } from '@playwright/test'
+
+test('Intercambiar mueve ambos productos y Limpiar restablece el Manual', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: /Probar ejemplo: Detergente/ }).click()
+  const productA = page.getByRole('group', { name: 'Producto A' })
+  const productB = page.getByRole('group', { name: 'Producto B' })
+  const nameA = productA.getByLabel('Nombre')
+  const nameB = productB.getByLabel('Nombre')
+  const category = page.getByLabel('Categoría de la comparación')
+  const result = page.getByRole('region', { name: 'Resultado' })
+  const save = page.getByRole('button', { name: 'Guardar comparación' })
+
+  await expect(nameA).toHaveValue(/1 kg/)
+  await expect(nameB).toHaveValue(/2 kg/)
+  await expect(result).toContainText('Compra A')
+  await category.selectOption('limpieza')
+  await page.getByRole('button', { name: /Intercambiar/ }).click()
+  await expect(nameA).toHaveValue(/2 kg/)
+  await expect(nameB).toHaveValue(/1 kg/)
+  await expect(productA.getByLabel('Precio (USD)')).toHaveValue('8.75')
+  await expect(productB.getByLabel('Cantidad')).toHaveValue('20')
+  await expect(productA.getByLabel('Unidad')).toHaveValue('usos')
+  await expect(result).toContainText('Compra B')
+  await expect(category).toHaveValue('limpieza')
+
+  await page.getByRole('button', { name: 'Limpiar' }).click()
+  for (const product of [productA, productB]) {
+    await expect(product.getByLabel('Nombre')).toHaveValue('')
+    await expect(product.getByLabel('Precio (USD)')).toHaveValue('')
+    await expect(product.getByLabel('Cantidad')).toHaveValue('')
+    await expect(product.getByLabel('Unidad')).toHaveValue('g')
+  }
+  await expect(category).toHaveValue('otro')
+  await expect(result).toHaveCount(0)
+  await expect(save).toBeDisabled()
+
+  await nameA.fill('Producto parcial')
+  await productA.getByLabel('Precio (USD)').fill('2')
+  await page.getByRole('button', { name: /Intercambiar/ }).click()
+  await expect(nameA).toHaveValue('')
+  await expect(productA.getByLabel('Precio (USD)')).toHaveValue('')
+  await expect(nameB).toHaveValue('Producto parcial')
+  await expect(productB.getByLabel('Precio (USD)')).toHaveValue('2')
+  await expect(save).toBeDisabled()
+})

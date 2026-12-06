@@ -1,8 +1,9 @@
-import { verdictText } from '../../lib/calculateRealCost'
+import { ComparisonVerdict } from '../../components/ComparisonCard'
 import type { AiProductExtraction } from '../../schemas/rinde.schemas'
 import type { DuelState } from './useDuelScan'
 import { asignarSlots } from './duelSlots'
 import { costoUnitario, dinero, numero } from '../../lib/formato'
+import { UNIDAD_SINGULAR } from '../../lib/etiquetas'
 
 type Outcome = Extract<DuelState, { fase: 'resultado' }>['outcome']
 
@@ -14,7 +15,7 @@ function ProductoLeido({ letra, p, gana }: { letra: string; p: AiProductExtracti
       </p>
       <p className="font-semibold">{p.product_name}</p>
       <p className="precio text-base text-tinta">
-        {dinero(p.price)} por {numero(p.quantity)} {p.unit} → {costoUnitario(p.price / p.quantity)} por {p.unit === 'usos' ? 'uso' : p.unit}
+        {dinero(p.price)} por {numero(p.quantity)} {p.unit} → {costoUnitario(p.price / p.quantity)} por {UNIDAD_SINGULAR[p.unit]}
       </p>
       {p.is_fake_offer_suspect && (
         <p className="mt-1 text-sm font-semibold text-rinde-warn">⚠ Posible oferta engañosa</p>
@@ -38,9 +39,7 @@ export function DuelResult({ outcome, conFoto }: { outcome: Outcome; conFoto: { 
         </p>
       )}
       {c && !c.ok && <p className="rounded-xl border-l-[6px] border-oferta bg-white p-3 font-semibold text-oferta">{c.message}</p>}
-      {c?.ok && (
-        <p className="precio rounded-2xl border-l-[6px] border-rinde bg-white p-4 text-2xl text-rinde">{verdictText(c)}</p>
-      )}
+      {c?.ok && <ComparisonVerdict result={c} />}
       <ul className="space-y-2">
         {a && <ProductoLeido letra="A" p={a} gana={ganador === 'A'} />}
         {b && <ProductoLeido letra="B" p={b} gana={ganador === 'B'} />}

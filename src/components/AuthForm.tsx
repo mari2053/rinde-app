@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { AccountNotice } from './AccountNotice'
 
 const credentials = z.object({
   email: z.email('Escribe un correo válido').trim(),
@@ -43,16 +44,18 @@ export function AuthForm({ signIn, signUp }: Props) {
     <form onSubmit={submit} noValidate className="panel-rinde space-y-3">
       <h2 className="titular text-2xl">{registering ? 'Crear cuenta' : 'Iniciar sesión'}</h2>
       <label className="block">Correo
-        <input {...register('email')} type="email" autoComplete="email" className="control-rinde" />
-        {formState.errors.email && <span className="text-aviso">{formState.errors.email.message}</span>}
+        <input {...register('email')} type="email" autoComplete="email" className="control-rinde" aria-invalid={Boolean(formState.errors.email)}
+          aria-describedby={formState.errors.email ? 'error-correo' : undefined} />
+        {formState.errors.email && <span id="error-correo" className="text-aviso">{formState.errors.email.message}</span>}
       </label>
       <label className="block">Contraseña
         <input {...register('password')} type="password" autoComplete={registering ? 'new-password' : 'current-password'}
-          className="control-rinde" />
-        {formState.errors.password && <span className="text-aviso">{formState.errors.password.message}</span>}
+          className="control-rinde" aria-invalid={Boolean(formState.errors.password)}
+          aria-describedby={formState.errors.password ? 'error-contrasena' : undefined} />
+        {formState.errors.password && <span id="error-contrasena" className="text-aviso">{formState.errors.password.message}</span>}
       </label>
-      {formState.errors.root && <p role="alert">{formState.errors.root.message}</p>}
-      <p role="status">{status}</p>
+      {formState.errors.root && <AccountNotice error>{formState.errors.root.message}</AccountNotice>}
+      {status && <AccountNotice>{status}</AccountNotice>}
       <button type="submit" disabled={formState.isSubmitting} className="boton-rinde">
         {registering ? 'Registrarme' : 'Entrar'}
       </button>

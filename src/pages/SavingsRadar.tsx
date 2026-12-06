@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ComparisonCard } from '../components/ComparisonCard'
 import { PriceAlertForm } from '../components/PriceAlertForm'
 import { RadarSummary } from '../components/RadarSummary'
+import { SkeletonLista } from '../features/shell/Skeleton'
 import { resumenRadar } from '../lib/radar'
 import { calculateRealCost } from '../lib/calculateRealCost'
 import { matchesSearch } from '../lib/normalizeText'
@@ -85,51 +86,51 @@ export function SavingsRadar({ isInspector = false, onOpenScanner }: {
           Simular vista de inspector
         </label>
       )}
-      <RadarSummary summary={summary} hasAlerts={alerts !== null} hasScans={scans !== null} />
       <label className="block text-sm font-medium">Buscar producto o tienda
         <input type="search" className="control-rinde"
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </label>
       {loadErrors.length > 0 && <p role="alert">{loadErrors.join(' ')}</p>}
-      {loading && (
-        <div role="status" className="panel-rinde space-y-3">
-          <p className="text-sm text-gris">Cargando Radar e historial…</p>
-          <div aria-hidden="true" className="h-5 w-2/3 animate-pulse rounded bg-niebla motion-reduce:animate-none" />
-          <div aria-hidden="true" className="h-14 animate-pulse rounded-xl bg-niebla motion-reduce:animate-none" />
+      {loading && <SkeletonLista filas={2} etiqueta="Cargando Radar e historial…" />}
+      <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
+        <div className="min-w-0 space-y-5">
+          <RadarSummary summary={summary} hasAlerts={alerts !== null} hasScans={scans !== null} />
         </div>
-      )}
-      <section className="space-y-2">
-        <h3 className="titular text-lg">Historial de comparaciones</h3>
-        {history?.length === 0 && (
-          <div className="panel-rinde space-y-2">
-            <p className="text-gris">{scans?.length ? 'No hay comparaciones que coincidan con la búsqueda.' : 'Tu historial todavía está vacío.'}</p>
-            {!scans?.length && <button type="button" className="boton-rinde" onClick={onOpenScanner}>Compara tu primer producto</button>}
-          </div>
-        )}
-        {history?.map((scan) => {
-          const result = calculateRealCost(scan.product_a, scan.product_b)
-          return result.ok ? <ComparisonCard key={scan.id} result={result} /> : null
-        })}
-      </section>
-      <section className="space-y-2">
-        <h3 className="titular text-lg">{canModerate ? 'Reportes para moderar' : 'Alertas verificadas'}</h3>
-        {visibleAlerts?.length === 0 && <p>No hay alertas para mostrar.</p>}
-        {visibleAlerts?.map((alert) => (
-          <article className="panel-rinde" key={alert.id}>
-            <h4 className="font-semibold">{alert.product_name}</h4>
-            <p className="text-sm">{alert.store_name ? `${alert.store_name} · ` : ''}{alert.alert_type === 'reduflacion' ? 'Reduflación' : 'Oferta engañosa'}</p>
-            <p>{alert.description}</p>
-            {canModerate && alert.status === 'pendiente' && (
-              <button type="button" className="mt-2 min-h-11 font-semibold underline" disabled={busy !== null} onClick={() => void verify(alert.id)}>
-                {busy === alert.id ? 'Verificando…' : 'Verificar reporte'}
-              </button>
+        <div className="min-w-0 space-y-5">
+          <section className="space-y-2">
+            <h3 className="titular text-lg">Historial de comparaciones</h3>
+            {history?.length === 0 && (
+              <div className="panel-rinde space-y-2">
+                <p className="text-gris">{scans?.length ? 'No hay comparaciones que coincidan con la búsqueda.' : 'Tu historial todavía está vacío.'}</p>
+                {!scans?.length && <button type="button" className="boton-rinde" onClick={onOpenScanner}>Compara tu primer producto</button>}
+              </div>
             )}
-          </article>
-        ))}
-        {moderationError && <p role="alert">{moderationError}</p>}
-      </section>
-      <PriceAlertForm onReport={report} />
-      <p role="status">{status}</p>
+            {history?.map((scan) => {
+              const result = calculateRealCost(scan.product_a, scan.product_b)
+              return result.ok ? <ComparisonCard key={scan.id} result={result} /> : null
+            })}
+          </section>
+          <section className="space-y-2">
+            <h3 className="titular text-lg">{canModerate ? 'Reportes para moderar' : 'Alertas verificadas'}</h3>
+            {visibleAlerts?.length === 0 && <p>No hay alertas para mostrar.</p>}
+            {visibleAlerts?.map((alert) => (
+              <article className="panel-rinde" key={alert.id}>
+                <h4 className="font-semibold">{alert.product_name}</h4>
+                <p className="text-sm">{alert.store_name ? `${alert.store_name} · ` : ''}{alert.alert_type === 'reduflacion' ? 'Reduflación' : 'Oferta engañosa'}</p>
+                <p>{alert.description}</p>
+                {canModerate && alert.status === 'pendiente' && (
+                  <button type="button" className="mt-2 min-h-11 font-semibold underline" disabled={busy !== null} onClick={() => void verify(alert.id)}>
+                    {busy === alert.id ? 'Verificando…' : 'Verificar reporte'}
+                  </button>
+                )}
+              </article>
+            ))}
+            {moderationError && <p role="alert">{moderationError}</p>}
+          </section>
+          <PriceAlertForm onReport={report} />
+          <p role="status">{status}</p>
+        </div>
+      </div>
     </div>
   )
 }

@@ -61,15 +61,23 @@ export default function App() {
 
       <main className="flex-1">
         <Suspense fallback={<SkeletonPantalla />}>
-        {tab === 'escaner' && (
-          <div className="space-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:space-y-0">
-            <ScannerScreen onAjusteManual={openManual} onSignIn={() => setTab('cuenta')} />
-            <CasosOffline onProbar={openManual} />
-          </div>
-        )}
-        {tab === 'manual' && <ManualComparisonPage initialProducts={draft} />}
-        {tab === 'radar' && <SavingsRadar key={user?.id ?? 'guest'} isInspector={isInspector} onOpenScanner={() => setTab('escaner')} />}
-        {tab === 'cuenta' && <AccountPage client={supabase} user={user} online={online} iaLista={isGeminiConfigured()} />}
+          {tab === 'escaner' && (
+            <div className="space-y-8 lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10 lg:space-y-0">
+              <ScannerScreen onAjusteManual={openManual} onSignIn={() => setTab('cuenta')} />
+              <CasosOffline onProbar={openManual} />
+            </div>
+          )}
+          {tab === 'manual' && (
+            <div className="mx-auto max-w-[40rem]">
+              <ManualComparisonPage initialProducts={draft} />
+            </div>
+          )}
+          {tab === 'radar' && <SavingsRadar key={user?.id ?? 'guest'} isInspector={isInspector} onOpenScanner={() => setTab('escaner')} />}
+          {tab === 'cuenta' && (
+            <div className="mx-auto max-w-[40rem]">
+              <AccountPage client={supabase} user={user} online={online} iaLista={isGeminiConfigured()} />
+            </div>
+          )}
         </Suspense>
       </main>
       <BarraInferior actual={tab} onIr={setTab} />

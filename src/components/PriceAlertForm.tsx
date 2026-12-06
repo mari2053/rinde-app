@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, useWatch } from 'react-hook-form'
 import { CATEGORIES, UNITS, priceAlertSchema, type PriceAlertInput } from '../schemas/rinde.schemas'
 
-import { CATEGORY_LABEL } from './categoryLabels'
+import { CATEGORIA, UNIDAD_OPCION } from '../lib/etiquetas'
 
 const input = 'control-rinde'
 const optionalNumber = (value: string) => value === '' ? undefined : Number(value)
@@ -30,7 +30,7 @@ export function PriceAlertForm({ onReport }: { onReport: (data: PriceAlertInput)
       <label className="block">Tienda (opcional)<input className={input} maxLength={120} {...register('store_name')} /></label>
       <label className="block">Categoría
         <select className={input} {...register('category')}>
-          {CATEGORIES.map((category) => <option key={category} value={category}>{CATEGORY_LABEL[category]}</option>)}
+          {CATEGORIES.map((category) => <option key={category} value={category}>{CATEGORIA[category]}</option>)}
         </select>
       </label>
       <label className="block">Tipo de reporte
@@ -53,7 +53,7 @@ export function PriceAlertForm({ onReport }: { onReport: (data: PriceAlertInput)
           <label className="block">Unidad
             <select className={input} aria-label="Unidad" {...register('unit', { setValueAs: (value: string) => value || undefined })}>
               <option value="">Elige una unidad</option>
-              {UNITS.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
+              {UNITS.map((unit) => <option key={unit} value={unit}>{UNIDAD_OPCION[unit]}</option>)}
             </select>
           </label>
         </>

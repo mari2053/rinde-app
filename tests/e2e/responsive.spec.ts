@@ -49,3 +49,36 @@ for (const size of sizes) {
     await expectUsableAtBottom(page, page.getByRole('region', { name: 'Estado del servicio' }), nav)
   })
 }
+
+test('a 1280 px el Radar tiene dos columnas y Cuenta muestra el foco de teclado', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'Secciones de Rinde' })
+  await nav.getByRole('button', { name: 'Manual', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Comparar productos' })).toBeVisible()
+  expect(await page.locator('main form').evaluate((form) => form.getBoundingClientRect().width)).toBeLessThanOrEqual(640)
+  await nav.getByRole('button', { name: 'Radar', exact: true }).click()
+  const weekly = page.getByRole('region', { name: 'Top de la semana' })
+  const history = page.getByRole('heading', { name: 'Historial de comparaciones' })
+  await expect(weekly).toBeVisible()
+  await expect(history).toBeVisible()
+  const left = await weekly.boundingBox()
+  const right = await history.boundingBox()
+  expect(left).not.toBeNull()
+  expect(right).not.toBeNull()
+  if (left && right) {
+    expect(right.x).toBeGreaterThanOrEqual(left.x + left.width)
+    expect(Math.abs(left.y - right.y)).toBeLessThan(24)
+  }
+
+  const account = nav.getByRole('button', { name: 'Cuenta', exact: true })
+  await nav.getByRole('button', { name: 'Radar', exact: true }).focus()
+  await page.keyboard.press('Tab')
+  await expect(account).toBeFocused()
+  const focus = await account.evaluate((element) => getComputedStyle(element).outlineStyle)
+  expect(focus).not.toBe('none')
+  await page.keyboard.press('Enter')
+  const services = page.getByRole('region', { name: 'Estado del servicio' })
+  await expect(services).toContainText('Modo demo')
+  expect(await services.evaluate((section) => section.getBoundingClientRect().width)).toBeLessThanOrEqual(640)
+})

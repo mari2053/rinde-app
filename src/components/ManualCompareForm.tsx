@@ -3,10 +3,9 @@ import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { calculateRealCost } from '../lib/calculateRealCost'
 import { costoUnitario } from '../lib/formato'
-import { UNIDAD_OPCION, UNIDAD_SINGULAR } from '../lib/etiquetas'
+import { CATEGORIA, UNIDAD_OPCION, UNIDAD_SINGULAR } from '../lib/etiquetas'
 import { CATEGORIES, categorySchema, manualCompareSchema, UNITS, type Category, type ManualCompareInput, type ProductInput } from '../schemas/rinde.schemas'
 import { ComparisonCard } from './ComparisonCard'
-import { CATEGORY_LABEL } from './categoryLabels'
 
 const input = 'control-rinde focus:border-tinta focus:outline-none focus:ring-3 focus:ring-tinta/15 aria-[invalid=true]:border-oferta'
 const etiqueta = 'block min-w-0 text-sm font-semibold'
@@ -48,7 +47,12 @@ export function ManualCompareForm({ initialProducts, onSave }: Props) {
 
   const intercambiar = () => {
     const v = getValues()
-    reset({ productA: v.productB, productB: v.productA }, { keepDefaultValues: true })
+    reset({ productA: v.productB, productB: v.productA }, { keepDefaultValues: true, keepFieldsRef: true })
+  }
+
+  const limpiar = () => {
+    reset({ productA: { unit: 'g' }, productB: { unit: 'g' } }, { keepFieldsRef: true })
+    setCategory('otro')
   }
 
   const save = handleSubmit(async (products) => {
@@ -65,8 +69,8 @@ export function ManualCompareForm({ initialProducts, onSave }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="titular text-2xl">Comparar productos</h2>
         <div className="flex gap-2">
-          <button type="button" onClick={intercambiar} className="min-h-11 rounded-xl border border-borde bg-white px-3 text-sm font-semibold hover:bg-niebla">⇄ Intercambiar</button>
-          <button type="button" onClick={() => reset({ productA: { unit: 'g' }, productB: { unit: 'g' } })} className="min-h-11 rounded-xl px-3 text-sm font-semibold text-gris hover:bg-white">Limpiar</button>
+          <button type="button" onClick={intercambiar} disabled={formState.isSubmitting} className="min-h-11 rounded-xl border border-borde bg-white px-3 text-sm font-semibold hover:bg-niebla">⇄ Intercambiar</button>
+          <button type="button" onClick={limpiar} disabled={formState.isSubmitting} className="min-h-11 rounded-xl px-3 text-sm font-semibold text-gris hover:bg-white">Limpiar</button>
         </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -123,7 +127,7 @@ export function ManualCompareForm({ initialProducts, onSave }: Props) {
             Categoría de la comparación
             <select aria-label="Categoría de la comparación" className={input} value={category}
               onChange={(event) => setCategory(categorySchema.parse(event.target.value))}>
-              {CATEGORIES.map((value) => <option key={value} value={value}>{CATEGORY_LABEL[value]}</option>)}
+              {CATEGORIES.map((value) => <option key={value} value={value}>{CATEGORIA[value]}</option>)}
             </select>
           </label>
           <button type="submit" disabled={!result?.ok || formState.isSubmitting} className="boton-rinde min-h-12 sm:w-auto sm:px-8">

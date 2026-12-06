@@ -1,4 +1,4 @@
-import { CATEGORY_LABEL } from './categoryLabels'
+import { CATEGORIA } from '../lib/etiquetas'
 import type { ResumenRadar } from '../lib/radar'
 
 const percent = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 1 })
@@ -39,7 +39,7 @@ export function RadarSummary({ summary, hasAlerts, hasScans }: {
               {ranking.map((row) => (
                 <li key={row.category} className="flex items-start justify-between gap-3 p-3">
                   <div>
-                    <p className="font-medium capitalize">{CATEGORY_LABEL[row.category]}</p>
+                    <p className="font-medium capitalize">{CATEGORIA[row.category]}</p>
                     <p className="text-sm text-gris">
                       {row.comparaciones} {row.comparaciones === 1 ? 'comparación' : 'comparaciones'}
                     </p>
