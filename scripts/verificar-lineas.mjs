@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, extname } from 'node:path'
 
 const MAX = 150
-const ROOTS = ['src']
+const ROOTS = ['src', 'landing']
 const EXT = new Set(['.ts', '.tsx'])
 
 function* walk(dir) {
