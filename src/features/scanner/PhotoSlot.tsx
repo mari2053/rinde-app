@@ -1,4 +1,4 @@
-import { Camera } from 'lucide-react'
+import Camera from 'lucide-react/icons/camera'
 import { useEffect, useMemo, useState } from 'react'
 import { useEntornoExpo } from '../../expo/entorno'
 import type { Slot } from './useDuelScan'

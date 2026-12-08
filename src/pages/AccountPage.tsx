@@ -1,5 +1,5 @@
 import { SignIn, SignOutButton, UserButton } from '@clerk/react'
-import { LogOut } from 'lucide-react'
+import LogOut from 'lucide-react/icons/log-out'
 import { EstadoServicio } from '../components/EstadoServicio'
 import { Presentacion } from '../components/PresentacionCuenta'
 import { aparienciaRinde } from '../features/sesion/apariencia'
