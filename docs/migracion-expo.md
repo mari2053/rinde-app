@@ -18,6 +18,8 @@ El esquema de Supabase, las migraciones y el Worker se conservan. El cliente nat
 - `npm run apk:preparar` genera el proyecto Android. Allí se ejecuta `./gradlew assembleRelease` (o `.\gradlew.bat assembleRelease` en Windows).
 - `npm run expo:android` genera e instala una compilación local de desarrollo. Para revisar recursos empaquetados sin Gradle, usa `npm run expo:bundle:android`.
 
+En Windows, si Ninja falla por rutas de más de 260 caracteres, instala CMake 3.31.6 en el SDK de Android, habilita las rutas largas y ejecuta `.\gradlew.bat assembleRelease -Pandroid.cmakeVersion=3.31.6` desde `android/`. [Guía de Expo para Windows](https://docs.expo.dev/troubleshooting/windows-long-paths/)
+
 Copia `.env.example` a `.env.local` y usa las variables `EXPO_PUBLIC_*`. Sin ellas la app funciona en modo demo. La clave de Gemini se configura en el Worker. Las variables `VITE_*` quedan para el servidor de desarrollo anterior, disponible con `npm run dev:vite`.
 
 La sesión de Clerk en un dispositivo físico debe validarse con la aplicación móvil registrada en el Dashboard y los métodos de acceso que use el proyecto. La pantalla nativa de Clerk requiere una compilación de Rinde. La web publicada y las APK previas conservan sus versiones hasta un despliegue de esta rama.
