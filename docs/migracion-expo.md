@@ -20,4 +20,4 @@ El esquema de Supabase, las migraciones y el Worker se conservan. El cliente nat
 
 Copia `.env.example` a `.env.local` y usa las variables `EXPO_PUBLIC_*`. Sin ellas la app funciona en modo demo. La clave de Gemini se configura en el Worker. Las variables `VITE_*` quedan para el servidor de desarrollo anterior, disponible con `npm run dev:vite`.
 
-La sesión de Clerk en un dispositivo físico debe validarse con la aplicación móvil registrada en el Dashboard y los métodos de acceso que use el proyecto. La web publicada y las APK previas conservan sus versiones hasta un despliegue de esta rama.
+La sesión de Clerk en un dispositivo físico debe validarse con la aplicación móvil registrada en el Dashboard y los métodos de acceso que use el proyecto. La pantalla nativa de Clerk requiere una compilación de Rinde. La web publicada y las APK previas conservan sus versiones hasta un despliegue de esta rama.

@@ -12,6 +12,7 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      "@clerk/expo",
       ["expo-image-picker", { "cameraPermission": "Rinde necesita la cámara para leer etiquetas.", "microphonePermission": false }]
     ]
   }
