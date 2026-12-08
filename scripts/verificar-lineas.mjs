@@ -11,12 +11,13 @@ const EXTENSIONS = new Set([
 ])
 const NAMED_SOURCES = new Set(['.env.example', '.gitattributes', '.gitignore', 'CODEOWNERS', 'Dockerfile', 'Makefile'])
 const GENERATED_DIRS = new Set([
-  '.git', '.gradle', '.idea', '.wrangler', 'build', 'coverage', 'dist', 'dist-ssr',
+  '.git', '.gradle', '.idea', '.wrangler', 'build', 'coverage', 'dist', 'dist-ssr', 'dist-expo', 'dist-android', '.expo',
   'node_modules', 'playwright-report', 'test-results',
 ])
 const GENERATED_PATHS = new Set([
   'package-lock.json',
-  'android/gradlew',
+  'src/expo/archivo.generated.css',
+  'android', 'ios',
   'android/gradlew.bat',
   'android/capacitor-cordova-android-plugins',
   'android/app/src/main/assets/public',

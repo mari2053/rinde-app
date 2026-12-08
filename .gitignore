@@ -44,3 +44,10 @@ coverage
 # Playwright
 playwright-report/
 test-results/
+
+.expo
+dist-expo
+src/expo/archivo.generated.css
+/android/
+/ios/
+dist-android
