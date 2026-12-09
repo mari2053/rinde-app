@@ -11,7 +11,7 @@ interface Props {
   onChange: (file: File | null) => void
 }
 
-/** Botón de cámara/galería con vista previa. En Android (Capacitor) abre la cámara trasera. */
+/** Captura con la cámara de Expo en móvil y con el selector de imágenes en web. */
 export function PhotoSlot({ slot, file, disabled, onChange }: Props) {
   const id = idFoto(slot)
   const tomarFoto = useEntornoExpo()?.tomarFoto

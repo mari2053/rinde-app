@@ -18,12 +18,6 @@ const GENERATED_PATHS = new Set([
   'package-lock.json',
   'src/expo/archivo.generated.css',
   'android', 'ios',
-  'android/gradlew.bat',
-  'android/capacitor-cordova-android-plugins',
-  'android/app/src/main/assets/public',
-  'android/app/src/main/assets/capacitor.config.json',
-  'android/app/src/main/assets/capacitor.plugins.json',
-  'android/app/src/main/res/xml/config.xml',
 ])
 
 function* sourceFiles(relativeDir = '') {
